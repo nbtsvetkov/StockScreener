@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Settings - Buffett Screener</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">⚙️ Screener Settings</span>
+            <a href="/" class="btn btn-outline-light btn-sm">← Back</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4>Buffett Criteria Thresholds</h4>
+            </div>
+            <div class="card-body">
+                <form id="settingsForm">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Min Market Cap ($B)</label>
+                            <input type="number" class="form-control" id="min_market_cap" value="1" step="0.1">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Min ROE (%)</label>
+                            <input type="number" class="form-control" id="min_roe" value="15" step="1">
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Min Operating Margin (%)</label>
+                            <input type="number" class="form-control" id="min_op_margin" value="15" step="1">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Min Net Margin (%)</label>
+                            <input type="number" class="form-control" id="min_net_margin" value="10" step="1">
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Max Debt/Equity Ratio</label>
+                            <input type="number" class="form-control" id="max_debt_equity" value="1.0" step="0.1">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Min ROIC (%)</label>
+                            <input type="number" class="form-control" id="min_roic" value="12" step="1">
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Tech P/E Threshold</label>
+                            <input type="number" class="form-control" id="tech_pe_threshold" value="35" step="1">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Other Sectors P/E Threshold</label>
+                            <input type="number" class="form-control" id="other_pe_threshold" value="20" step="1">
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">MOS for BUY (%)</label>
+                            <input type="number" class="form-control" id="mos_buy" value="20" step="5">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">MOS for STRONG BUY (%)</label>
+                            <input type="number" class="form-control" id="mos_strong_buy" value="30" step="5">
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-success" onclick="saveSettings()">Save Settings</button>
+                    <button type="button" class="btn btn-secondary" onclick="resetDefaults()">Reset to Defaults</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load saved settings
+        window.onload = function() {
+            const saved = JSON.parse(localStorage.getItem('screenerSettings') || '{}');
+            if (saved.min_market_cap) document.getElementById('min_market_cap').value = saved.min_market_cap / 1000000000;
+            if (saved.min_roe) document.getElementById('min_roe').value = saved.min_roe * 100;
+            if (saved.min_op_margin) document.getElementById('min_op_margin').value = saved.min_op_margin * 100;
+            if (saved.min_net_margin) document.getElementById('min_net_margin').value = saved.min_net_margin * 100;
+            if (saved.max_debt_equity) document.getElementById('max_debt_equity').value = saved.max_debt_equity;
+            if (saved.min_roic) document.getElementById('min_roic').value = saved.min_roic * 100;
+            if (saved.tech_pe_threshold) document.getElementById('tech_pe_threshold').value = saved.tech_pe_threshold;
+            if (saved.other_pe_threshold) document.getElementById('other_pe_threshold').value = saved.other_pe_threshold;
+            if (saved.mos_buy) document.getElementById('mos_buy').value = saved.mos_buy;
+            if (saved.mos_strong_buy) document.getElementById('mos_strong_buy').value = saved.mos_strong_buy;
+        };
+
+        function saveSettings() {
+            const settings = {
+                min_market_cap: parseFloat(document.getElementById('min_market_cap').value) * 1000000000,
+                min_roe: parseFloat(document.getElementById('min_roe').value) / 100,
+                min_op_margin: parseFloat(document.getElementById('min_op_margin').value) / 100,
+                min_net_margin: parseFloat(document.getElementById('min_net_margin').value) / 100,
+                max_debt_equity: parseFloat(document.getElementById('max_debt_equity').value),
+                min_roic: parseFloat(document.getElementById('min_roic').value) / 100,
+                tech_pe_threshold: parseInt(document.getElementById('tech_pe_threshold').value),
+                other_pe_threshold: parseInt(document.getElementById('other_pe_threshold').value),
+                mos_buy: parseFloat(document.getElementById('mos_buy').value),
+                mos_strong_buy: parseFloat(document.getElementById('mos_strong_buy').value)
+            };
+
+            localStorage.setItem('screenerSettings', JSON.stringify(settings));
+            alert('Settings saved!');
+        }
+
+        function resetDefaults() {
+            localStorage.removeItem('screenerSettings');
+            location.reload();
+        }
+    </script>
+</body>
+</html>

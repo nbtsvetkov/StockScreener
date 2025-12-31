@@ -1,0 +1,50 @@
+{
+  "APPARTMENT": {
+    "ticker": "APPARTMENT",
+    "asset_type": "OTHER",
+    "shares": 1.0,
+    "avg_price": 0.0,
+    "added_date": "2025-12-30 22:04:25",
+    "manual_current_price": 164493.0
+  },
+  "XRP": {
+    "ticker": "XRP",
+    "asset_type": "CRYPTO",
+    "shares": 2784.32,
+    "avg_price": 2.83,
+    "added_date": "2025-12-30 22:36:36",
+    "current_price": 1.8673028
+  },
+  "ADA-USD": {
+    "ticker": "ADA-USD",
+    "asset_type": "CRYPTO",
+    "shares": 16270.03,
+    "avg_price": 1.15,
+    "added_date": "2025-12-30 22:42:37",
+    "current_price": 0.34934434
+  },
+  "CASH-GBP": {
+    "ticker": "CASH-GBP",
+    "asset_type": "CASH",
+    "shares": 1.0,
+    "avg_price": 28558.0,
+    "added_date": "2025-12-31 03:18:36",
+    "price_locked": false,
+    "updated_date": "2025-12-31 11:38:41"
+  },
+  "ART": {
+    "ticker": "ART",
+    "asset_type": "OTHER",
+    "shares": 2.0,
+    "avg_price": 1000.0,
+    "added_date": "2025-12-31 03:23:21"
+  },
+  "GOLD-PHYSICAL": {
+    "ticker": "GOLD-PHYSICAL",
+    "asset_type": "GOLD",
+    "shares": 4.250325526066198,
+    "avg_price": 2234.9739307426494,
+    "added_date": "2025-12-31 11:47:40",
+    "current_price": 4338.7
+  }
+}

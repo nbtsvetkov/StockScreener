@@ -1,0 +1,232 @@
+[
+  {
+    "id": "50e5fd30bf3d",
+    "timestamp": "2025-12-31 04:50:32",
+    "tickers": [
+      "NU"
+    ],
+    "count": 1,
+    "top_pick": "NU",
+    "top_recommendation": "AVOID",
+    "results_file": "saved_results/50e5fd30bf3d.json"
+  },
+  {
+    "id": "c6f4fa3f8b12",
+    "timestamp": "2025-12-31 04:37:59",
+    "tickers": [
+      "AAPL"
+    ],
+    "count": 1,
+    "top_pick": "AAPL",
+    "top_recommendation": "AVOID",
+    "results_file": "saved_results/c6f4fa3f8b12.json"
+  },
+  {
+    "id": "9d536a7e0d9a",
+    "timestamp": "2025-12-30 02:10:52",
+    "tickers": [
+      "AAPL"
+    ],
+    "count": 1,
+    "top_pick": "AAPL",
+    "top_recommendation": "AVOID",
+    "results_file": "saved_results/9d536a7e0d9a.json"
+  },
+  {
+    "id": "dfd2b57a0fd7",
+    "timestamp": "2025-12-30 02:08:55",
+    "tickers": [
+      "AAPL"
+    ],
+    "count": 1,
+    "top_pick": "AAPL",
+    "top_recommendation": "AVOID",
+    "results_file": "saved_results/dfd2b57a0fd7.json"
+  },
+  {
+    "id": "95d570361980",
+    "timestamp": "2025-12-30 02:00:29",
+    "tickers": [
+      "COKE"
+    ],
+    "count": 1,
+    "top_pick": "COKE",
+    "top_recommendation": "AVOID",
+    "results_file": "saved_results/95d570361980.json"
+  },
+  {
+    "id": "7259243c4346",
+    "timestamp": "2025-12-30 02:00:20",
+    "tickers": [
+      "COCA"
+    ],
+    "count": 1,
+    "top_pick": "COCA",
+    "top_recommendation": "AVOID",
+    "results_file": "saved_results/7259243c4346.json"
+  },
+  {
+    "id": "92764e11bf0d",
+    "timestamp": "2025-12-30 01:59:47",
+    "tickers": [
+      "COST"
+    ],
+    "count": 1,
+    "top_pick": "COST",
+    "top_recommendation": "AVOID",
+    "results_file": "saved_results/92764e11bf0d.json"
+  },
+  {
+    "id": "f3099c339613",
+    "timestamp": "2025-12-30 01:59:23",
+    "tickers": [
+      "WMT"
+    ],
+    "count": 1,
+    "top_pick": "WMT",
+    "top_recommendation": "AVOID",
+    "results_file": "saved_results/f3099c339613.json"
+  },
+  {
+    "id": "f4496ac8ba9d",
+    "timestamp": "2025-12-30 01:56:58",
+    "tickers": [
+      "KSPI"
+    ],
+    "count": 1,
+    "top_pick": "KSPI",
+    "top_recommendation": "AVOID",
+    "results_file": "saved_results/f4496ac8ba9d.json"
+  },
+  {
+    "id": "9e8d2e1e1fbd",
+    "timestamp": "2025-12-30 01:54:51",
+    "tickers": [
+      "AAPL"
+    ],
+    "count": 1,
+    "top_pick": "AAPL",
+    "top_recommendation": "AVOID",
+    "results_file": "saved_results/9e8d2e1e1fbd.json"
+  },
+  {
+    "timestamp": "2025-12-30 01:46:15",
+    "tickers": [
+      "GOOG"
+    ],
+    "count": 1,
+    "top_pick": "GOOG"
+  },
+  {
+    "timestamp": "2025-12-30 01:43:53",
+    "tickers": [
+      "MSFT"
+    ],
+    "count": 1,
+    "top_pick": "MSFT"
+  },
+  {
+    "timestamp": "2025-12-30 01:37:21",
+    "tickers": [
+      "AAPL"
+    ],
+    "count": 1,
+    "top_pick": "AAPL"
+  },
+  {
+    "timestamp": "2025-12-30 01:34:00",
+    "tickers": [
+      "AAPL"
+    ],
+    "count": 1,
+    "top_pick": "AAPL"
+  },
+  {
+    "timestamp": "2025-12-30 01:12:35",
+    "tickers": [
+      "MSFT"
+    ],
+    "count": 1,
+    "top_pick": "MSFT"
+  },
+  {
+    "timestamp": "2025-12-30 01:12:10",
+    "tickers": [
+      "AAPL"
+    ],
+    "count": 1,
+    "top_pick": "AAPL"
+  },
+  {
+    "timestamp": "2025-12-30 01:12:02",
+    "tickers": [
+      "AAPL"
+    ],
+    "count": 1,
+    "top_pick": "AAPL"
+  },
+  {
+    "timestamp": "2025-12-30 01:02:02",
+    "tickers": [
+      "AAPL"
+    ],
+    "count": 1,
+    "top_pick": "AAPL"
+  },
+  {
+    "timestamp": "2025-12-30 00:56:37",
+    "tickers": [
+      "AAPL"
+    ],
+    "count": 1,
+    "top_pick": "AAPL"
+  },
+  {
+    "timestamp": "2025-12-30 00:50:59",
+    "tickers": [
+      "AAPL"
+    ],
+    "count": 1,
+    "top_pick": "AAPL"
+  },
+  {
+    "timestamp": "2025-12-30 00:47:52",
+    "tickers": [
+      "AAPL"
+    ],
+    "count": 1,
+    "top_pick": "AAPL"
+  },
+  {
+    "timestamp": "2025-12-30 00:47:01",
+    "tickers": [
+      "AAPL"
+    ],
+    "count": 1,
+    "top_pick": "AAPL"
+  },
+  {
+    "timestamp": "2025-12-30 00:40:15",
+    "tickers": [
+      "AAPL"
+    ],
+    "count": 1,
+    "top_pick": "AAPL"
+  },
+  {
+    "timestamp": "2025-12-30 00:36:57",
+    "tickers": [
+      "AAPL"
+    ],
+    "count": 1,
+    "top_pick": "AAPL"
+  },
+  {
+    "timestamp": "2025-12-30 00:36:49",
+    "tickers": [
+      "\u0410\u0410\u041f\u041b"
+    ],
+    "count": 1,
+    "top_pick": "\u0410\u0410\u041f\u041b"
+  }
+]

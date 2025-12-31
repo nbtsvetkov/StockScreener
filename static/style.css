@@ -1,0 +1,83 @@
+.scenario-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+}
+
+.scenario-table th,
+.scenario-table td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.scenario-table th {
+    background-color: #f5f5f5;
+    font-weight: 600;
+}
+
+.optimistic-row {
+    background-color: #e8f5e9;
+}
+
+.realistic-row {
+    background-color: #fff3e0;
+}
+
+.pessimistic-row {
+    background-color: #ffebee;
+}
+
+.positive {
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+.negative {
+    color: #c62828;
+    font-weight: bold;
+}
+
+.current-price {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 1.1em;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.metric {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+}
+
+.metric .label {
+    color: #666;
+}
+
+.metric .value {
+    font-weight: bold;
+    color: #1976d2;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  border-radius: 4px;
+  margin-left: 5px;
+}
+.bg-info {
+  background: #17a2b8;
+  color: white;
+}

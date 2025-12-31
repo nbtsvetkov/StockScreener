@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buffett Stock Screener</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .stock-card {
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .stock-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+        }
+
+        .scenario-badge {
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin: 2px;
+        }
+
+        .scenario-optimistic {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .scenario-realistic {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .scenario-pessimistic {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .mos-positive {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .mos-negative {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .main-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">FinApp</span>
+            <div>
+                <a href="/portfolio" class="btn btn-outline-light btn-sm">📊 Portfolio</a>
+                <a href="/settings" class="btn btn-outline-light btn-sm">⚙️ Settings</a>
+                <a href="/history" class="btn btn-outline-light btn-sm">📜 History</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="main-container">
+            <div class="mb-4">
+                <h5>Enter Company Name or Ticker (comma-separated)</h5>
+                <input type="text" id="tickerInput" class="form-control" placeholder="Apple, Microsoft, GOOGL" onkeypress="handleKeyPress(event)">
+                <small class="text-muted">You can enter company names (e.g., "Apple") or tickers (e.g., "AAPL")</small>
+                <button onclick="screenStocks()" class="btn btn-primary mt-3" id="analyzeBtn">🔍 Analyze</button>
+            </div>
+
+            <div id="loading" class="text-center d-none">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p>Analyzing stocks with 3 scenarios...</p>
+            </div>
+
+            <div id="results"></div>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const tickers = urlParams.get('tickers');
+            if (tickers) {
+                document.getElementById('tickerInput').value = tickers;
+                screenStocks();
+            }
+        };
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                screenStocks();
+            }
+        }
+
+        async function screenStocks() {
+            const input = document.getElementById('tickerInput').value;
+            if (!input.trim()) {
+                alert('Please enter at least one company name or ticker');
+                return;
+            }
+
+            document.getElementById('loading').classList.remove('d-none');
+            document.getElementById('results').innerHTML = '';
+
+            const settings = JSON.parse(localStorage.getItem('screenerSettings') || '{}');
+
+            try {
+                const response = await fetch('/screen', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({tickers: input, settings: settings})
+                });
+
+                const data = await response.json();
+                document.getElementById('loading').classList.add('d-none');
+
+                if (data.error) {
+                    alert(data.error);
+                    return;
+                }
+
+                displayResults(data.results);
+            } catch (error) {
+                document.getElementById('loading').classList.add('d-none');
+                alert('Error: ' + error.message);
+                console.error(error);
+            }
+        }
+
+        function displayResults(stocks) {
+            const container = document.getElementById('results');
+
+            if (!stocks || stocks.length === 0) {
+                container.innerHTML = '<div class="alert alert-warning">No results found</div>';
+                return;
+            }
+
+            let html = '<div class="row">';
+
+            stocks.forEach(stock => {
+                const badgeClass = stock.Recommendation === 'STRONG BUY' ? 'bg-success' :
+                                  stock.Recommendation === 'BUY' ? 'bg-primary' :
+                                  stock.Recommendation === 'WATCHLIST' ? 'bg-warning text-dark' :
+                                  stock.Recommendation === 'OPPORTUNISTIC' ? 'bg-info text-dark' : 'bg-danger';
+
+                const mosRealisticClass = stock.MOS_Realistic_percent > 0 ? 'mos-positive' : 'mos-negative';
+
+                html += `
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card stock-card h-100" onclick="showDetails('${stock.Ticker}')">
+                            <div class="card-header ${badgeClass} text-white">
+                                <h5 class="mb-0">${stock.Ticker}</h5>
+                                <small>${stock.Name.substring(0, 40)}${stock.Name.length > 40 ? '...' : ''}</small>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <span class="badge ${badgeClass} mb-2">${stock.Recommendation}</span>
+                                    <span class="badge bg-secondary">${stock.Final_Rating.toFixed(1)}/10</span>
+                                </div>
+
+                                <p class="mb-2"><strong>Current Price:</strong> $${stock.Current_Price.toFixed(2)}</p>
+
+                                <hr>
+
+                                <p class="mb-1"><strong>📊 Scenario Analysis:</strong></p>
+
+                                <div class="mb-2">
+                                    <span class="scenario-badge scenario-optimistic">🚀 Optimistic</span><br>
+                                    <small>Value: $${stock.Intrinsic_Optimistic.toFixed(2)} | MOS: ${stock.MOS_Optimistic_percent > 0 ? '+' : ''}${stock.MOS_Optimistic_percent.toFixed(1)}%</small>
+                                </div>
+
+                                <div class="mb-2">
+                                    <span class="scenario-badge scenario-realistic">⚖️ Realistic</span><br>
+                                    <small>Value: $${stock.Intrinsic_Realistic.toFixed(2)} | MOS: <span class="${mosRealisticClass}">${stock.MOS_Realistic_percent > 0 ? '+' : ''}${stock.MOS_Realistic_percent.toFixed(1)}%</span></small>
+                                </div>
+
+                                <div class="mb-2">
+                                    <span class="scenario-badge scenario-pessimistic">⚠️ Pessimistic</span><br>
+                                    <small>Value: $${stock.Intrinsic_Pessimistic.toFixed(2)} | MOS: ${stock.MOS_Pessimistic_percent > 0 ? '+' : ''}${stock.MOS_Pessimistic_percent.toFixed(1)}%</small>
+                                </div>
+
+                                <hr>
+
+                                <p class="mb-1"><strong>Key Metrics:</strong></p>
+                                <small>
+                                    ROE: ${(stock.ROE * 100).toFixed(1)}% |
+                                    ROIC: ${(stock.ROIC * 100).toFixed(1)}% |
+                                    P/E: ${stock.P_E_TTM.toFixed(1)}
+                                </small>
+                            </div>
+                            <div class="card-footer bg-light">
+                                <small class="text-muted">Click for detailed analysis</small>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function showDetails(ticker) {
+            window.location.href = '/details/' + ticker;
+        }
+    </script>
+</body>
+</html>

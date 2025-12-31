@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Saved Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .main-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .stock-card {
+            cursor: pointer;
+            transition: transform 0.2s;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .stock-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">📂 Saved Analysis Results from {{ timestamp }}</span>
+            <div>
+                <a href="/history" class="btn btn-outline-light btn-sm">← Back to History</a>
+                <a href="/" class="btn btn-outline-light btn-sm">🏠 Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="main-container">
+            <div class="alert alert-info">
+                <strong>ℹ️ Archive View:</strong> These results were saved on a previous analysis.
+                Current market prices may have changed. <a href="/">Run new analysis</a> for updated data.
+            </div>
+
+            <div class="row">
+                {% for stock in results %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card stock-card h-100" onclick="showDetails('{{ stock.Ticker }}')">
+                        <div class="card-header bg-{{ 'success' if stock.Recommendation == 'STRONG BUY' else 'primary' if stock.Recommendation == 'BUY' else 'warning' if stock.Recommendation == 'WATCHLIST' else 'info' if stock.Recommendation == 'OPPORTUNISTIC' else 'danger' }} text-white">
+                            <h5 class="mb-0">{{ stock.Ticker }}</h5>
+                            <small>{{ stock.Name[:40] }}{{ '...' if stock.Name|length > 40 else '' }}</small>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <span class="badge bg-{{ 'success' if stock.Recommendation == 'STRONG BUY' else 'primary' if stock.Recommendation == 'BUY' else 'warning' if stock.Recommendation == 'WATCHLIST' else 'info' if stock.Recommendation == 'OPPORTUNISTIC' else 'danger' }}">
+                                    {{ stock.Recommendation }}
+                                </span>
+                                <span class="badge bg-secondary">{{ "%.1f"|format(stock.Final_Rating) }}/10</span>
+                            </div>
+
+                            <p class="mb-2"><strong>Price (at analysis):</strong> ${{ "%.2f"|format(stock.Current_Price) }}</p>
+
+                            <hr>
+
+                            <p class="mb-1"><strong>📊 Scenarios:</strong></p>
+                            <div class="mb-2">
+                                <small>
+                                    🚀 Optimistic: ${{ "%.2f"|format(stock.Intrinsic_Optimistic) }}
+                                    ({{ "%.1f"|format(stock.MOS_Optimistic_percent) }}%)
+                                </small>
+                            </div>
+                            <div class="mb-2">
+                                <small>
+                                    ⚖️ Realistic: ${{ "%.2f"|format(stock.Intrinsic_Realistic) }}
+                                    (<span class="{{ 'text-success' if stock.MOS_Realistic_percent > 0 else 'text-danger' }}">{{ "%.1f"|format(stock.MOS_Realistic_percent) }}%</span>)
+                                </small>
+                            </div>
+                            <div class="mb-2">
+                                <small>
+                                    ⚠️ Pessimistic: ${{ "%.2f"|format(stock.Intrinsic_Pessimistic) }}
+                                    ({{ "%.1f"|format(stock.MOS_Pessimistic_percent) }}%)
+                                </small>
+                            </div>
+
+                            <hr>
+
+                            <small>
+                                ROE: {{ "%.1f"|format(stock.ROE * 100) }}% |
+                                ROIC: {{ "%.1f"|format(stock.ROIC * 100) }}% |
+                                P/E: {{ "%.1f"|format(stock.P_E_TTM) }}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showDetails(ticker) {
+            window.location.href = '/details/' + ticker;
+        }
+    </script>
+</body>
+</html>

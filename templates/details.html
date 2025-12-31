@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ stock.Ticker }} - Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .main-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .scenario-row-optimistic {
+            background-color: #d4edda;
+        }
+
+        .scenario-row-realistic {
+            background-color: #fff3cd;
+        }
+
+        .scenario-row-pessimistic {
+            background-color: #f8d7da;
+        }
+
+        .mos-positive {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .mos-negative {
+            color: #dc3545;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">{{ stock.Ticker }} - Detailed Analysis</span>
+            <a href="/" class="btn btn-outline-light btn-sm">← Back</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="main-container">
+            <div class="row mb-4">
+                <div class="col-md-8">
+                    <h2>{{ stock.Name }}</h2>
+                    <h5 class="text-muted">{{ stock.Sector }} | {{ stock.Industry }}</h5>
+                </div>
+                <div class="col-md-4 text-end">
+                    <h3>${{ "%.2f"|format(stock.Current_Price) }}</h3>
+                    <span class="badge bg-{{ 'success' if stock.Recommendation == 'STRONG BUY' else 'primary' if stock.Recommendation == 'BUY' else 'warning' if stock.Recommendation == 'WATCHLIST' else 'info' if stock.Recommendation == 'OPPORTUNISTIC' else 'danger' }} text-white">
+                        {{ stock.Recommendation }}
+                    </span>
+                    <p class="mt-2"><strong>Rating:</strong> {{ "%.1f"|format(stock.Final_Rating) }}/10</p>
+                </div>
+            </div>
+
+            <!-- 3-SCENARIO ANALYSIS -->
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">📊 3-Scenario Valuation Analysis</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Scenario</th>
+                                <th>Intrinsic Value</th>
+                                <th>Margin of Safety</th>
+                                <th>Assumptions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="scenario-row-optimistic">
+                                <td><strong>🚀 Optimistic</strong></td>
+                                <td><strong>${{ "%.2f"|format(stock.Intrinsic_Optimistic) }}</strong></td>
+                                <td class="{{ 'mos-positive' if stock.MOS_Optimistic_percent > 0 else 'mos-negative' }}">
+                                    {{ "%.1f"|format(stock.MOS_Optimistic_percent) }}%
+                                </td>
+                                <td><small>{{ stock.Scenario_Optimistic }}</small></td>
+                            </tr>
+                            <tr class="scenario-row-realistic">
+                                <td><strong>⚖️ Realistic</strong></td>
+                                <td><strong>${{ "%.2f"|format(stock.Intrinsic_Realistic) }}</strong></td>
+                                <td class="{{ 'mos-positive' if stock.MOS_Realistic_percent > 0 else 'mos-negative' }}">
+                                    {{ "%.1f"|format(stock.MOS_Realistic_percent) }}%
+                                </td>
+                                <td><small>{{ stock.Scenario_Realistic }}</small></td>
+                            </tr>
+                            <tr class="scenario-row-pessimistic">
+                                <td><strong>⚠️ Pessimistic</strong></td>
+                                <td><strong>${{ "%.2f"|format(stock.Intrinsic_Pessimistic) }}</strong></td>
+                                <td class="{{ 'mos-positive' if stock.MOS_Pessimistic_percent > 0 else 'mos-negative' }}">
+                                    {{ "%.1f"|format(stock.MOS_Pessimistic_percent) }}%
+                                </td>
+                                <td><small>{{ stock.Scenario_Pessimistic }}</small></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="alert alert-info mb-0">
+                        <strong>Current Market Price:</strong> ${{ "%.2f"|format(stock.Current_Price) }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- RECOMMENDATION -->
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-header bg-warning text-dark">
+                            <h5 class="mb-0">💡 Investment Analysis</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Reason:</strong> {{ stock.Avoid_Reason }}</p>
+                            <p class="mb-0"><strong>Buy Trigger:</strong> {{ stock.Buy_Trigger }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FUNDAMENTALS -->
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">📈 Profitability Metrics</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>ROE:</strong> {{ "%.1f"|format(stock.ROE*100) }}%</p>
+                            <p><strong>ROIC:</strong> {{ "%.1f"|format(stock.ROIC*100) }}%</p>
+                            <p><strong>Operating Margin:</strong> {{ "%.1f"|format(stock.Operating_Margin*100) }}%</p>
+                            <p class="mb-0"><strong>Net Margin:</strong> {{ "%.1f"|format(stock.Net_Margin*100) }}%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0">💰 Valuation & Risk</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>P/E Ratio (TTM):</strong> {{ "%.1f"|format(stock.P_E_TTM) }}</p>
+                            <p><strong>Forward P/E:</strong> {{ "%.1f"|format(stock.Forward_PE) if stock.Forward_PE > 0 else 'N/A' }}</p>
+                            <p><strong>PEG Ratio:</strong> {{ "%.2f"|format(stock.PEG_Ratio) if stock.PEG_Ratio > 0 else 'N/A' }}</p>
+                            <p class="mb-0"><strong>P/B Ratio:</strong> {{ "%.2f"|format(stock.PB_Ratio) if stock.PB_Ratio > 0 else 'N/A' }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-header bg-secondary text-white">
+                            <h5 class="mb-0">🏦 Financial Health</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Debt/Equity:</strong> {{ "%.2f"|format(stock.Debt_to_Equity) }}</p>
+                            <p><strong>Current Ratio:</strong> {{ "%.2f"|format(stock.Current_Ratio) }}</p>
+                            <p><strong>FCF Margin:</strong> {{ "%.1f"|format(stock.FCF_Margin*100) }}%</p>
+                            <p class="mb-0"><strong>Beta:</strong> {{ "%.2f"|format(stock.Beta) }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100">
+                        <div class="card-header bg-dark text-white">
+                            <h5 class="mb-0">📊 Growth & Ownership</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Revenue Growth (YoY):</strong> {{ "%.1f"|format(stock.Revenue_Growth_YoY) }}%</p>
+                            <p><strong>Earnings Growth (YoY):</strong> {{ "%.1f"|format(stock.Earnings_Growth_YoY) }}%</p>
+                            <p><strong>Insider Ownership:</strong> {{ "%.1f"|format(stock.Insider_Ownership) }}%</p>
+                            <p class="mb-0"><strong>Institutional Ownership:</strong> {{ "%.1f"|format(stock.Institutional_Ownership) }}%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
